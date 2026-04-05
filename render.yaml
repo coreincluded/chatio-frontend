@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: chatio-frontend
+    runtime: node
+    repo: https://github.com/coreincluded/chatio-frontend
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://chatio-backend-gui0.onrender.com
