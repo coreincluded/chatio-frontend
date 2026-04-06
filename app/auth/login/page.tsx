@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -13,7 +13,7 @@ import { useTranslation } from '@/lib/i18n'
 
 type Mode = 'login' | 'forgot' | 'reset'
 
-export default function LoginPage() {
+function LoginPageInner() {
   const router = useRouter()
   const { t } = useTranslation()
   const [mode, setMode] = useState<Mode>('login')
@@ -165,5 +165,14 @@ export default function LoginPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <LoginPageInner />
+    </Suspense>
   )
 }
